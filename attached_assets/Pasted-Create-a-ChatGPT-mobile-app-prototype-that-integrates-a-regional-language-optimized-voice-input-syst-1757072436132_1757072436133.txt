@@ -1,0 +1,33 @@
+Create a ChatGPT mobile app prototype that integrates a regional language–optimized voice input system. The prototype should strictly follow the ChatGPT mobile UI design (navigation bar, chat bubbles, input box, and plus subscription button placement).
+
+Features to implement (step-by-step as per my solution):
+
+Discoverability: Show a pop-up nudge/notification when the user opens the app, highlighting: “Now optimized for Indian accent – Try voice input in your own language.” Include a “Try Now” CTA and a Skip option.
+
+Voice Input Button: Place the mic icon button inside the input bar. Use purple color to differentiate it from the existing grey voice mode button. On tap, start voice input recording mode.
+
+Language Picker: Add a language selector button next to the “+ subscription” button in the top bar. On tap, show a dropdown with options: English (default), Hindi, Marathi, Bengali. Support “Auto-detect.” Selected language should persist for the session.
+
+Recording Flow: While recording:
+
+Show real-time waveform animation.
+
+Display live transcription of user speech in the chat input field.
+
+Allow pause/resume with visible button + haptic feedback on state change.
+
+Processing Animation: After recording ends, show a 3-dot typing animation with text like “Processing in Hindi…”. This reassures users the model is interpreting correctly.
+
+Edit-before-send: Once processing is complete, display the full transcript in the input box with an Edit option before final submission. Users can correct errors or send directly.
+
+Feedback Prompt: After the model responds, show a feedback micro-interaction: “Was the voice input accurate?” with Yes/No buttons. This feedback should be logged for quality improvement.
+
+UI Notes:
+
+Keep the layout exactly like ChatGPT mobile app.
+
+Use minimalist, intuitive design, no clutter.
+
+Smooth transitions & animations (pop-ups, dropdowns, waveform, typing dots).
+
+Output requirement: A working mobile prototype (React/NextJS or Flutter preferred) where users can test the entire voice input flow end-to-end.
