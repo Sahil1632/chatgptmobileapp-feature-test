@@ -65,10 +65,11 @@ export default function Chat() {
   }, [messages]);
 
   useEffect(() => {
-    const hasSeenDiscovery = localStorage.getItem("hasSeenVoiceDiscovery");
-    if (hasSeenDiscovery) {
-      setShowDiscovery(false);
-    }
+    // Always show discovery popup for demonstration
+    // const hasSeenDiscovery = localStorage.getItem("hasSeenVoiceDiscovery");
+    // if (hasSeenDiscovery) {
+    //   setShowDiscovery(false);
+    // }
     
     // Load saved language preference
     const savedLanguage = localStorage.getItem("selectedLanguage");
