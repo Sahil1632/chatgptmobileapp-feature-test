@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { type Message } from "@shared/schema";
 import { ChatMessage } from "@/components/ui/chat-message";
-import { VoiceInput } from "@/components/ui/voice-input";
+import { VoiceInputButton } from "@/components/ui/voice-input";
 import { LanguageSelector } from "@/components/ui/language-selector";
 import { DiscoveryPopup } from "@/components/ui/discovery-popup";
 import { Button } from "@/components/ui/button";
@@ -69,6 +69,12 @@ export default function Chat() {
     if (hasSeenDiscovery) {
       setShowDiscovery(false);
     }
+    
+    // Load saved language preference
+    const savedLanguage = localStorage.getItem("selectedLanguage");
+    if (savedLanguage) {
+      setSelectedLanguage(savedLanguage);
+    }
   }, []);
 
   const handleDiscoveryClose = (tryVoice: boolean = false) => {
@@ -80,7 +86,7 @@ export default function Chat() {
   };
 
   return (
-    <div className="max-w-md mx-auto bg-white min-h-screen shadow-lg relative">
+    <div className="w-full max-w-full sm:max-w-md mx-auto bg-white min-h-screen shadow-lg relative">
       {/* Discovery Popup */}
       {showDiscovery && (
         <DiscoveryPopup 
@@ -90,7 +96,7 @@ export default function Chat() {
       )}
 
       {/* Header */}
-      <header className="bg-white border-b border-border px-4 py-3 flex items-center justify-between sticky top-0 z-40">
+      <header className="bg-white border-b border-border px-4 py-3 flex items-center justify-between sticky top-0 z-40 w-full">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
             <Bot className="text-white w-4 h-4" data-testid="bot-icon" />
@@ -149,16 +155,10 @@ export default function Chat() {
         )}
       </div>
 
-      {/* Voice Input Component */}
-      <VoiceInput
-        selectedLanguage={selectedLanguage}
-        onTranscriptionComplete={handleSendMessage}
-        data-testid="voice-input"
-      />
 
       {/* Input Bar */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-30">
-        <div className="max-w-md mx-auto px-4 py-3">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-30 w-full">
+        <div className="w-full max-w-full sm:max-w-md mx-auto px-4 py-3">
           <div className="flex items-center gap-2">
             <div className="flex-1 relative">
               <Input
@@ -166,8 +166,13 @@ export default function Chat() {
                 onChange={(e) => setMessageInput(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Message ChatGPT..."
-                className="w-full py-3 pl-4 pr-12 bg-input border border-border rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                className="w-full py-3 pl-4 pr-20 bg-input border border-border rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                 data-testid="input-message"
+              />
+              {/* Voice Input Button */}
+              <VoiceInputButton
+                selectedLanguage={selectedLanguage}
+                onTranscriptionComplete={handleSendMessage}
               />
             </div>
             <Button

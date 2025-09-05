@@ -200,14 +200,35 @@
 @media (max-width: 768px) {
   .max-w-md {
     max-width: 100%;
+    margin: 0;
   }
   
   .chat-container {
     height: calc(100vh - 120px);
+    padding-left: 16px;
+    padding-right: 16px;
   }
   
   .message-bubble .rounded-2xl {
     max-width: calc(100vw - 120px);
+  }
+  
+  /* Ensure full width on mobile */
+  .w-full {
+    width: 100% !important;
+  }
+  
+  /* Mobile input styling */
+  .fixed.bottom-0 {
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+  
+  /* Language dropdown mobile positioning */
+  .language-dropdown {
+    right: 4px;
+    width: 200px;
   }
 }
 
