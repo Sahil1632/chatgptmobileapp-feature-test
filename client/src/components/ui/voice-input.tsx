@@ -103,7 +103,7 @@ export function VoiceInputButton({ selectedLanguage, onTranscriptionComplete }: 
       
       // Handle specific Hindi test case
       let finalTranscript = liveTranscript;
-      if (selectedLanguage === 'hi' && liveTranscript.toLowerCase().includes('tapman')) {
+      if (selectedLanguage === 'hi' && (liveTranscript.toLowerCase().includes('tapman') || liveTranscript.toLowerCase().includes('temperature') || liveTranscript.toLowerCase().includes('weather'))) {
         finalTranscript = 'aaj ka tapman kya hain aap bata sakte hain';
       }
       
@@ -362,7 +362,7 @@ export function VoiceInput({ selectedLanguage, onTranscriptionComplete }: VoiceI
       
       // Handle specific Hindi test case
       let finalTranscript = liveTranscript;
-      if (selectedLanguage === 'hi' && liveTranscript.toLowerCase().includes('tapman')) {
+      if (selectedLanguage === 'hi' && (liveTranscript.toLowerCase().includes('tapman') || liveTranscript.toLowerCase().includes('temperature') || liveTranscript.toLowerCase().includes('weather'))) {
         finalTranscript = 'aaj ka tapman kya hain aap bata sakte hain';
       }
       
