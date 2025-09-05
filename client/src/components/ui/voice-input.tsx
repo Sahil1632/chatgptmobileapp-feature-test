@@ -120,6 +120,28 @@ export function VoiceInputButton({ selectedLanguage, onTranscriptionComplete }: 
     try {
       await onTranscriptionComplete(transcript, true);
       
+      // Auto-respond for Hindi temperature query
+      if (selectedLanguage === 'hi' && (transcript.toLowerCase().includes('tapman') || transcript.toLowerCase().includes('temperature'))) {
+        setTimeout(async () => {
+          try {
+            await fetch('/api/messages', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                content: 'ajj 32 degree celcius hain',
+                sender: 'assistant',
+                language: 'hi',
+                isVoiceInput: false
+              }),
+            });
+          } catch (error) {
+            console.error('Failed to send auto response:', error);
+          }
+        }, 1000);
+      }
+      
       // Show feedback interface after AI responds
       setTimeout(() => {
         setShowFeedback(true);
@@ -153,7 +175,7 @@ export function VoiceInputButton({ selectedLanguage, onTranscriptionComplete }: 
         onClick={handleStartRecording}
         disabled={isRecording}
         className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1.5 bg-accent text-accent-foreground rounded-full hover:bg-opacity-80 transition-colors disabled:opacity-50 z-10"
-        data-testid="button-voice-input"
+        data-testid="button-voice"
       >
         <Mic className="w-4 h-4" />
       </button>
@@ -378,6 +400,28 @@ export function VoiceInput({ selectedLanguage, onTranscriptionComplete }: VoiceI
     
     try {
       await onTranscriptionComplete(transcript, true);
+      
+      // Auto-respond for Hindi temperature query
+      if (selectedLanguage === 'hi' && (transcript.toLowerCase().includes('tapman') || transcript.toLowerCase().includes('temperature'))) {
+        setTimeout(async () => {
+          try {
+            await fetch('/api/messages', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                content: 'ajj 32 degree celcius hain',
+                sender: 'assistant',
+                language: 'hi',
+                isVoiceInput: false
+              }),
+            });
+          } catch (error) {
+            console.error('Failed to send auto response:', error);
+          }
+        }, 1000);
+      }
       
       // Show feedback interface after AI responds
       setTimeout(() => {

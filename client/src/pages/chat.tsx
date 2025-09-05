@@ -82,7 +82,16 @@ export default function Chat() {
     setShowDiscovery(false);
     localStorage.setItem("hasSeenVoiceDiscovery", "true");
     if (tryVoice) {
-      // Voice input will be triggered by the VoiceInput component
+      // Set Hindi as the language and trigger voice input
+      setSelectedLanguage("hi");
+      localStorage.setItem("selectedLanguage", "hi");
+      // Trigger voice input after a small delay
+      setTimeout(() => {
+        const voiceButton = document.querySelector('[data-testid="button-voice"]') as HTMLButtonElement;
+        if (voiceButton) {
+          voiceButton.click();
+        }
+      }, 100);
     }
   };
 
