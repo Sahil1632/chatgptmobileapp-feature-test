@@ -1,0 +1,186 @@
+import { useState, useEffect, useRef } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { type Message } from "@shared/schema";
+import { ChatMessage } from "@/components/ui/chat-message";
+import { VoiceInput } from "@/components/ui/voice-input";
+import { LanguageSelector } from "@/components/ui/language-selector";
+import { DiscoveryPopup } from "@/components/ui/discovery-popup";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Bot, Plus, Send } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
+
+export default function Chat() {
+  const [messageInput, setMessageInput] = useState("");
+  const [selectedLanguage, setSelectedLanguage] = useState("en");
+  const [showDiscovery, setShowDiscovery] = useState(true);
+  const chatContainerRef = useRef<HTMLDivElement>(null);
+  const queryClient = useQueryClient();
+
+  const { data: messages = [], isLoading } = useQuery<Message[]>({
+    queryKey: ["/api/messages"],
+  });
+
+  const sendMessageMutation = useMutation({
+    mutationFn: async (messageData: { content: string; sender: string; language: string; isVoiceInput: boolean }) => {
+      const response = await apiRequest("POST", "/api/messages", messageData);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/messages"] });
+      setMessageInput("");
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleSendMessage = async (content: string, isVoiceInput: boolean = false) => {
+    if (!content.trim()) return;
+    
+    await sendMessageMutation.mutateAsync({
+      content: content.trim(),
+      sender: "user",
+      language: selectedLanguage,
+      isVoiceInput,
+    });
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey && messageInput.trim()) {
+      e.preventDefault();
+      handleSendMessage(messageInput);
+    }
+  };
+
+  useEffect(() => {
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
+  }, [messages]);
+
+  useEffect(() => {
+    const hasSeenDiscovery = localStorage.getItem("hasSeenVoiceDiscovery");
+    if (hasSeenDiscovery) {
+      setShowDiscovery(false);
+    }
+  }, []);
+
+  const handleDiscoveryClose = (tryVoice: boolean = false) => {
+    setShowDiscovery(false);
+    localStorage.setItem("hasSeenVoiceDiscovery", "true");
+    if (tryVoice) {
+      // Voice input will be triggered by the VoiceInput component
+    }
+  };
+
+  return (
+    <div className="max-w-md mx-auto bg-white min-h-screen shadow-lg relative">
+      {/* Discovery Popup */}
+      {showDiscovery && (
+        <DiscoveryPopup 
+          onClose={handleDiscoveryClose}
+          data-testid="discovery-popup"
+        />
+      )}
+
+      {/* Header */}
+      <header className="bg-white border-b border-border px-4 py-3 flex items-center justify-between sticky top-0 z-40">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+            <Bot className="text-white w-4 h-4" data-testid="bot-icon" />
+          </div>
+          <h1 className="text-lg font-semibold" data-testid="app-title">ChatGPT</h1>
+        </div>
+        
+        <div className="flex items-center gap-2">
+          <Button 
+            className="px-3 py-1.5 bg-primary text-primary-foreground rounded-full text-sm font-medium"
+            data-testid="button-plus-subscription"
+          >
+            <Plus className="w-4 h-4 mr-1" />
+            Plus
+          </Button>
+          
+          <LanguageSelector 
+            selectedLanguage={selectedLanguage}
+            onLanguageChange={setSelectedLanguage}
+            data-testid="language-selector"
+          />
+        </div>
+      </header>
+
+      {/* Chat Container */}
+      <div 
+        ref={chatContainerRef}
+        className="chat-container px-4 py-4 space-y-4 pb-24"
+        style={{ height: "calc(100vh - 140px)", overflowY: "auto" }}
+        data-testid="chat-container"
+      >
+        {isLoading ? (
+          <div className="flex items-center justify-center py-8">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+          </div>
+        ) : messages.length === 0 ? (
+          <ChatMessage
+            message={{
+              id: "welcome",
+              content: "Hello! I'm now optimized for regional languages. Try asking me something using voice input!",
+              sender: "assistant",
+              language: "en",
+              isVoiceInput: false,
+              createdAt: new Date(),
+            }}
+            data-testid="welcome-message"
+          />
+        ) : (
+          messages.map((message) => (
+            <ChatMessage 
+              key={message.id} 
+              message={message}
+              data-testid={`message-${message.id}`}
+            />
+          ))
+        )}
+      </div>
+
+      {/* Voice Input Component */}
+      <VoiceInput
+        selectedLanguage={selectedLanguage}
+        onTranscriptionComplete={handleSendMessage}
+        data-testid="voice-input"
+      />
+
+      {/* Input Bar */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-30">
+        <div className="max-w-md mx-auto px-4 py-3">
+          <div className="flex items-center gap-2">
+            <div className="flex-1 relative">
+              <Input
+                value={messageInput}
+                onChange={(e) => setMessageInput(e.target.value)}
+                onKeyPress={handleKeyPress}
+                placeholder="Message ChatGPT..."
+                className="w-full py-3 pl-4 pr-12 bg-input border border-border rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                data-testid="input-message"
+              />
+            </div>
+            <Button
+              onClick={() => handleSendMessage(messageInput)}
+              disabled={!messageInput.trim() || sendMessageMutation.isPending}
+              className="p-3 bg-primary text-primary-foreground rounded-full disabled:bg-muted disabled:text-muted-foreground"
+              data-testid="button-send"
+            >
+              <Send className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
