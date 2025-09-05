@@ -25,9 +25,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         setTimeout(async () => {
           let responseContent = "I'm here to help! How can I assist you today?";
           
-          // Handle specific Hindi temperature query - only respond to this exact phrase
-          if (validatedData.language === 'hi' && 
-              validatedData.content === 'aaj ka tapman kya hain aap bata sakte hain') {
+          // Handle specific Hindi temperature query - respond to Hindi temperature queries
+          if (validatedData.language === 'hi' && (
+              validatedData.content === 'aaj ka tapman kya hain aap bata sakte hain' ||
+              validatedData.content.toLowerCase().includes('तापमान') ||
+              validatedData.content.toLowerCase().includes('tapman') ||
+              validatedData.content.toLowerCase().includes('temperature')
+          )) {
             responseContent = "ajj 32 degree celcius hain";
           }
           
