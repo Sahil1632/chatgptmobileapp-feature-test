@@ -52,7 +52,7 @@ export function LanguageSelector({ selectedLanguage, onLanguageChange }: Languag
           />
           
           {/* Dropdown */}
-          <div className="absolute right-0 top-12 bg-white border border-border rounded-lg shadow-lg w-48 z-50 slide-down" data-testid="language-dropdown">
+          <div className="absolute right-0 top-12 bg-card border border-border rounded-lg shadow-lg w-48 z-50 slide-down" data-testid="language-dropdown">
             <div className="p-2">
               <div className="text-sm font-medium text-muted-foreground px-3 py-2">
                 Select Language

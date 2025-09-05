@@ -160,7 +160,7 @@ export function VoiceInputButton({ selectedLanguage, onTranscriptionComplete }: 
 
       {/* Recording Interface */}
       {isRecording && (
-        <div className="fixed inset-x-0 bottom-20 mx-4 bg-white border border-border rounded-lg p-4 shadow-lg z-40" data-testid="recording-interface">
+        <div className="fixed inset-x-0 bottom-20 mx-4 bg-card border border-border rounded-lg p-4 shadow-lg z-40" data-testid="recording-interface">
           <div className="text-center">
             <div className="text-sm text-muted-foreground mb-2">
               Recording in {LANGUAGE_NAMES[selectedLanguage as keyof typeof LANGUAGE_NAMES]}
@@ -201,7 +201,7 @@ export function VoiceInputButton({ selectedLanguage, onTranscriptionComplete }: 
 
       {/* Processing Animation */}
       {showProcessing && (
-        <div className="fixed inset-x-0 bottom-20 mx-4 bg-white border border-border rounded-lg p-4 shadow-lg z-40" data-testid="processing-animation">
+        <div className="fixed inset-x-0 bottom-20 mx-4 bg-card border border-border rounded-lg p-4 shadow-lg z-40" data-testid="processing-animation">
           <div className="flex items-center gap-3">
             <div className="typing-dots">
               <span></span>
@@ -217,7 +217,7 @@ export function VoiceInputButton({ selectedLanguage, onTranscriptionComplete }: 
 
       {/* Edit Interface */}
       {showEditInterface && (
-        <div className="fixed inset-x-0 bottom-20 mx-4 bg-white border border-border rounded-lg p-4 shadow-lg z-40" data-testid="edit-interface">
+        <div className="fixed inset-x-0 bottom-20 mx-4 bg-card border border-border rounded-lg p-4 shadow-lg z-40" data-testid="edit-interface">
           <div className="text-sm text-muted-foreground mb-2">Voice transcription:</div>
           <Textarea
             value={transcript}
@@ -252,7 +252,7 @@ export function VoiceInputButton({ selectedLanguage, onTranscriptionComplete }: 
 
       {/* Feedback Interface */}
       {showFeedback && (
-        <div className="fixed inset-x-0 bottom-4 mx-4 bg-white border border-border rounded-lg p-3 shadow-lg z-40" data-testid="feedback-interface">
+        <div className="fixed inset-x-0 bottom-4 mx-4 bg-card border border-border rounded-lg p-3 shadow-lg z-40" data-testid="feedback-interface">
           <div className="flex items-center justify-between">
             <span className="text-sm">Was the voice input accurate?</span>
             <div className="flex gap-2">
@@ -437,7 +437,7 @@ export function VoiceInput({ selectedLanguage, onTranscriptionComplete }: VoiceI
 
       {/* Recording Interface */}
       {isRecording && (
-        <div className="fixed inset-x-0 bottom-20 mx-4 bg-white border border-border rounded-lg p-4 shadow-lg z-40" data-testid="recording-interface">
+        <div className="fixed inset-x-0 bottom-20 mx-4 bg-card border border-border rounded-lg p-4 shadow-lg z-40" data-testid="recording-interface">
           <div className="text-center">
             <div className="text-sm text-muted-foreground mb-2">
               Recording in {LANGUAGE_NAMES[selectedLanguage as keyof typeof LANGUAGE_NAMES]}
@@ -478,7 +478,7 @@ export function VoiceInput({ selectedLanguage, onTranscriptionComplete }: VoiceI
 
       {/* Processing Animation */}
       {showProcessing && (
-        <div className="fixed inset-x-0 bottom-20 mx-4 bg-white border border-border rounded-lg p-4 shadow-lg z-40" data-testid="processing-animation">
+        <div className="fixed inset-x-0 bottom-20 mx-4 bg-card border border-border rounded-lg p-4 shadow-lg z-40" data-testid="processing-animation">
           <div className="flex items-center gap-3">
             <div className="typing-dots">
               <span></span>
@@ -494,7 +494,7 @@ export function VoiceInput({ selectedLanguage, onTranscriptionComplete }: VoiceI
 
       {/* Edit Interface */}
       {showEditInterface && (
-        <div className="fixed inset-x-0 bottom-20 mx-4 bg-white border border-border rounded-lg p-4 shadow-lg z-40" data-testid="edit-interface">
+        <div className="fixed inset-x-0 bottom-20 mx-4 bg-card border border-border rounded-lg p-4 shadow-lg z-40" data-testid="edit-interface">
           <div className="text-sm text-muted-foreground mb-2">Voice transcription:</div>
           <Textarea
             value={transcript}
@@ -529,7 +529,7 @@ export function VoiceInput({ selectedLanguage, onTranscriptionComplete }: VoiceI
 
       {/* Feedback Interface */}
       {showFeedback && (
-        <div className="fixed inset-x-0 bottom-4 mx-4 bg-white border border-border rounded-lg p-3 shadow-lg z-40" data-testid="feedback-interface">
+        <div className="fixed inset-x-0 bottom-4 mx-4 bg-card border border-border rounded-lg p-3 shadow-lg z-40" data-testid="feedback-interface">
           <div className="flex items-center justify-between">
             <span className="text-sm">Was the voice input accurate?</span>
             <div className="flex gap-2">

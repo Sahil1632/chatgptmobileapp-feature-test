@@ -3,24 +3,24 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0 0% 97%);
-  --foreground: hsl(222.2 84% 4.9%);
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(222.2 84% 4.9%);
-  --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(222.2 84% 4.9%);
-  --primary: hsl(142.1 76.2% 36.3%);
-  --primary-foreground: hsl(355.7 100% 97.3%);
-  --secondary: hsl(210 40% 96%);
-  --secondary-foreground: hsl(222.2 47.4% 11.2%);
-  --muted: hsl(210 40% 96%);
-  --muted-foreground: hsl(215.4 16.3% 46.9%);
+  --background: hsl(217 19% 12%);
+  --foreground: hsl(210 40% 98%);
+  --card: hsl(217 19% 15%);
+  --card-foreground: hsl(210 40% 98%);
+  --popover: hsl(217 19% 15%);
+  --popover-foreground: hsl(210 40% 98%);
+  --primary: hsl(25 95% 53%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(217 19% 18%);
+  --secondary-foreground: hsl(210 40% 98%);
+  --muted: hsl(217 19% 18%);
+  --muted-foreground: hsl(215 20% 65%);
   --accent: hsl(262.1 83.3% 57.8%);
   --accent-foreground: hsl(210 40% 98%);
   --destructive: hsl(356.3033 90.5579% 54.3137%);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(214.3 31.8% 91.4%);
-  --input: hsl(214.3 31.8% 91.4%);
+  --border: hsl(217 19% 27%);
+  --input: hsl(217 19% 18%);
   --ring: hsl(262.1 83.3% 57.8%);
   --chart-1: hsl(203.8863 88.2845% 53.1373%);
   --chart-2: hsl(159.7826 100% 36.0784%);

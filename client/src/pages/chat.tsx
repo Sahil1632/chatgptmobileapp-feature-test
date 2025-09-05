@@ -86,7 +86,7 @@ export default function Chat() {
   };
 
   return (
-    <div className="w-full max-w-full sm:max-w-md mx-auto bg-white min-h-screen shadow-lg relative">
+    <div className="w-full max-w-full sm:max-w-md mx-auto bg-background min-h-screen shadow-lg relative">
       {/* Discovery Popup */}
       {showDiscovery && (
         <DiscoveryPopup 
@@ -96,12 +96,12 @@ export default function Chat() {
       )}
 
       {/* Header */}
-      <header className="bg-white border-b border-border px-4 py-3 flex items-center justify-between sticky top-0 z-40 w-full">
+      <header className="bg-background border-b border-border px-4 py-3 flex items-center justify-between sticky top-0 z-40 w-full">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
             <Bot className="text-white w-4 h-4" data-testid="bot-icon" />
           </div>
-          <h1 className="text-lg font-semibold" data-testid="app-title">ChatGPT</h1>
+          <h1 className="text-lg font-semibold text-foreground" data-testid="app-title">ChatGPT</h1>
         </div>
         
         <div className="flex items-center gap-2">
@@ -157,7 +157,7 @@ export default function Chat() {
 
 
       {/* Input Bar */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-30 w-full">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-30 w-full">
         <div className="w-full max-w-full sm:max-w-md mx-auto px-4 py-3">
           <div className="flex items-center gap-2">
             <div className="flex-1 relative">

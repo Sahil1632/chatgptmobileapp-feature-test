@@ -11,7 +11,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
   return (
     <div className={`message-bubble flex items-start gap-3 ${isUser ? 'flex-row-reverse' : ''}`}>
       <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-        isUser ? 'bg-blue-500' : 'bg-primary'
+        isUser ? 'bg-primary' : 'bg-secondary'
       }`}>
         {isUser ? (
           <User className="text-white w-4 h-4" data-testid="user-icon" />
@@ -21,8 +21,8 @@ export function ChatMessage({ message }: ChatMessageProps) {
       </div>
       <div className={`rounded-2xl px-4 py-3 max-w-xs ${
         isUser 
-          ? 'bg-blue-500 text-white' 
-          : 'bg-card border border-border'
+          ? 'bg-primary text-primary-foreground' 
+          : 'bg-card border border-border text-card-foreground'
       }`}>
         <p className="text-sm" data-testid="message-content">{message.content}</p>
         {message.isVoiceInput && (
