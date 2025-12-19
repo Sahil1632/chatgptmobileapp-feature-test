@@ -18,8 +18,10 @@ export default function Chat() {
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();
 
-  const { data: messages = [], isLoading } = useQuery<Message[]>({
+  const { data: messages = [], isLoading, isFetching } = useQuery<Message[]>({
     queryKey: ["/api/messages"],
+    refetchInterval: 800, // Poll every 800ms for real-time updates
+    refetchIntervalInBackground: true, // Keep polling even when tab is inactive
   });
 
   const sendMessageMutation = useMutation({
@@ -155,13 +157,26 @@ export default function Chat() {
             data-testid="welcome-message"
           />
         ) : (
-          messages.map((message) => (
-            <ChatMessage 
-              key={message.id} 
-              message={message}
-              data-testid={`message-${message.id}`}
-            />
-          ))
+          <>
+            {messages.map((message) => (
+              <ChatMessage 
+                key={message.id} 
+                message={message}
+                data-testid={`message-${message.id}`}
+              />
+            ))}
+            {/* Show thinking indicator while waiting for AI response */}
+            {isFetching && messages.length > 0 && messages[messages.length - 1]?.sender === 'user' && (
+              <div className="flex items-center gap-2 py-3 px-4 bg-muted rounded-lg">
+                <div className="flex gap-1">
+                  <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+                  <div className="w-2 h-2 bg-primary rounded-full animate-pulse delay-100"></div>
+                  <div className="w-2 h-2 bg-primary rounded-full animate-pulse delay-200"></div>
+                </div>
+                <span className="text-sm text-muted-foreground">ChatGPT is thinking...</span>
+              </div>
+            )}
+          </>
         )}
       </div>
 

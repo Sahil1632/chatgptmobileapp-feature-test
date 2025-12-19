@@ -26,9 +26,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validatedData = insertMessageSchema.parse(req.body);
       const message = await storage.createMessage(validatedData);
       
-      // Generate AI response for user messages
+      // Generate AI response for user messages asynchronously
       if (validatedData.sender === 'user') {
-        setTimeout(async () => {
+        setImmediate(async () => {
           try {
             // Get all messages for context
             const allMessages = await storage.getMessages();
@@ -37,7 +37,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
               content: m.content,
             }));
 
-            // Add current user message if not already in history
+            // Ensure current user message is in history
             if (!chatHistory.find(m => m.content === validatedData.content)) {
               chatHistory.push({
                 role: 'user',
@@ -45,32 +45,49 @@ export async function registerRoutes(app: Express): Promise<Server> {
               });
             }
 
-            // Get AI response via OpenAI
+            console.log(`[OpenAI] Generating response for: "${validatedData.content.substring(0, 50)}..."`);
+
+            // Call OpenAI API
             const response = await openai.chat.completions.create({
               model: "gpt-5.1",
               messages: chatHistory,
               max_completion_tokens: 2048,
             });
 
-            const responseContent = response.choices[0]?.message?.content || "I'm here to help! How can I assist you today?";
+            const responseContent = response.choices[0]?.message?.content;
+            
+            if (!responseContent) {
+              throw new Error('No content in OpenAI response');
+            }
 
-            await storage.createMessage({
+            console.log(`[OpenAI] Successfully generated response: "${responseContent.substring(0, 50)}..."`);
+
+            // Save AI response
+            const aiMessage = await storage.createMessage({
               content: responseContent,
               sender: 'assistant',
               language: validatedData.language,
               isVoiceInput: false,
             });
+
+            console.log(`[OpenAI] Message saved with ID: ${aiMessage.id}`);
           } catch (aiError) {
-            console.error('OpenAI API error:', aiError);
-            // Fallback response
-            await storage.createMessage({
-              content: "I'm here to help! How can I assist you today?",
-              sender: 'assistant',
-              language: validatedData.language,
-              isVoiceInput: false,
-            });
+            const errorMsg = aiError instanceof Error ? aiError.message : String(aiError);
+            console.error(`[OpenAI] API Error: ${errorMsg}`, aiError);
+            
+            // Save fallback response
+            try {
+              await storage.createMessage({
+                content: "I apologize, but I encountered an issue processing your request. Please try again.",
+                sender: 'assistant',
+                language: validatedData.language,
+                isVoiceInput: false,
+              });
+            } catch (fallbackError) {
+              console.error(`[OpenAI] Failed to save fallback message:`, fallbackError);
+            }
           }
-        }, 1500);
+        });
       }
       
       res.json(message);
