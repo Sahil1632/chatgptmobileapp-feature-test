@@ -50,3 +50,6 @@ export type Message = typeof messages.$inferSelect;
 export type InsertMessage = z.infer<typeof insertMessageSchema>;
 export type VoiceFeedback = typeof voiceFeedback.$inferSelect;
 export type InsertVoiceFeedback = z.infer<typeof insertVoiceFeedbackSchema>;
+
+// Export chat models for OpenAI integration
+export * from "./models/chat";

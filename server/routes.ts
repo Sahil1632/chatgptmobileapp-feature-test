@@ -2,6 +2,12 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertMessageSchema, insertVoiceFeedbackSchema } from "@shared/schema";
+import OpenAI from "openai";
+
+const openai = new OpenAI({
+  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all messages
@@ -23,24 +29,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate AI response for user messages
       if (validatedData.sender === 'user') {
         setTimeout(async () => {
-          let responseContent = "I'm here to help! How can I assist you today?";
-          
-          // Handle specific Hindi temperature query - respond to Hindi temperature queries
-          if (validatedData.language === 'hi' && (
-              validatedData.content === 'aaj ka tapman kya hain aap bata sakte hain' ||
-              validatedData.content.toLowerCase().includes('तापमान') ||
-              validatedData.content.toLowerCase().includes('tapman') ||
-              validatedData.content.toLowerCase().includes('temperature')
-          )) {
-            responseContent = "ajj 32 degree celcius hain";
+          try {
+            // Get all messages for context
+            const allMessages = await storage.getMessages();
+            const chatHistory = allMessages.map(m => ({
+              role: m.sender === 'user' ? 'user' as const : 'assistant' as const,
+              content: m.content,
+            }));
+
+            // Add current user message if not already in history
+            if (!chatHistory.find(m => m.content === validatedData.content)) {
+              chatHistory.push({
+                role: 'user',
+                content: validatedData.content,
+              });
+            }
+
+            // Get AI response via OpenAI
+            const response = await openai.chat.completions.create({
+              model: "gpt-5.1",
+              messages: chatHistory,
+              max_completion_tokens: 2048,
+            });
+
+            const responseContent = response.choices[0]?.message?.content || "I'm here to help! How can I assist you today?";
+
+            await storage.createMessage({
+              content: responseContent,
+              sender: 'assistant',
+              language: validatedData.language,
+              isVoiceInput: false,
+            });
+          } catch (aiError) {
+            console.error('OpenAI API error:', aiError);
+            // Fallback response
+            await storage.createMessage({
+              content: "I'm here to help! How can I assist you today?",
+              sender: 'assistant',
+              language: validatedData.language,
+              isVoiceInput: false,
+            });
           }
-          
-          await storage.createMessage({
-            content: responseContent,
-            sender: 'assistant',
-            language: validatedData.language,
-            isVoiceInput: false,
-          });
         }, 1500);
       }
       
